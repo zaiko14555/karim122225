@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARIM'S WORLD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles for Brutalism Feel */
+        body {
+            background-color: black;
+            color: white;
+        }
+        
+        ::selection {
+            background-color: white;
+            color: black;
+        }
+        
+        /* Manga screentone pattern */
+        .manga-pattern {
+            background-image: radial-gradient(circle, #ffffff 2px, transparent 2px);
+            background-size: 16px 16px;
+        }
+        
+        .manga-stripes {
+            background-image: linear-gradient(45deg, #ffffff 25%, transparent 25%, transparent 75%, #ffffff 75%, #ffffff), linear-gradient(45deg, #ffffff 25%, transparent 25%, transparent 75%, #ffffff 75%, #ffffff);
+            background-size: 4px 4px;
+            background-position: 0 0, 2px 2px;
+        }
+
+        /* High contrast image filter */
+        .brutal-img {
+            filter: grayscale(100%) contrast(150%);
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+        
+        .group:hover .brutal-img-hover {
+            transform: scale(1.05);
+        }
+
+        .group:hover .brutal-img-invert {
+            filter: grayscale(100%) contrast(150%) invert(100%);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: black;
+            border-left: 2px solid white;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: white;
+            border: 2px solid black;
+        }
+    </style>
+</head>
+<body class="font-mono overflow-x-hidden min-h-screen">
+
+    <!-- Audio Player -->
+    <audio id="bgMusic" loop src="Tame Impala-Let It Happen-kissvk.com.mp3"></audio>
+
+    <!-- --- NAVIGATION --- -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-black border-b-4 border-white">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#home" class="text-2xl font-black tracking-tighter uppercase flex flex-col leading-none hover:bg-white hover:text-black transition-colors px-2 py-1">
+                <span>KARIM'S</span>
+                <span>WORLD</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden lg:flex items-center space-x-6 text-sm font-bold uppercase">
+                <a href="#home" class="hover:bg-white hover:text-black px-2 py-1 transition-colors">HOME</a>
+                <a href="#anime" class="hover:bg-white hover:text-black px-2 py-1 transition-colors">ANIME</a>
+                <a href="#manga" class="hover:bg-white hover:text-black px-2 py-1 transition-colors">MANGA</a>
+                <a href="#games" class="hover:bg-white hover:text-black px-2 py-1 transition-colors">GAMES</a>
+                <a href="#series" class="hover:bg-white hover:text-black px-2 py-1 transition-colors">SERIES</a>
+                <a href="#movies" class="hover:bg-white hover:text-black px-2 py-1 transition-colors">MOVIES</a>
+                <a href="#character" class="hover:bg-white hover:text-black px-2 py-1 transition-colors">FAV CHARACTER</a>
+                <a href="#about" class="hover:bg-white hover:text-black px-2 py-1 transition-colors">ABOUT</a>
+                
+                <button id="audioToggleDesktop" class="ml-6 border-2 border-white p-2 hover:bg-white hover:text-black transition-colors">
+                    <i class="ph ph-speaker-slash text-xl" id="audioIconDesktop"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="lg:hidden flex items-center gap-4">
+                <button id="audioToggleMobile" class="border-2 border-white p-1 hover:bg-white hover:text-black transition-colors">
+                    <i class="ph ph-speaker-slash text-xl" id="audioIconMobile"></i>
+                </button>
+                <button id="menuBtn" class="border-2 border-white p-1 hover:bg-white hover:text-black transition-colors">
+                    <i class="ph ph-list text-2xl" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Overlay -->
+        <div id="mobileMenu" class="lg:hidden fixed inset-0 top-20 bg-black border-t-4 border-white z-40 flex flex-col transition-transform duration-300 translate-x-full">
+            <a href="#home" class="mobile-link text-4xl font-black p-6 border-b-2 border-white/20 hover:bg-white hover:text-black transition-colors">HOME</a>
+            <a href="#anime" class="mobile-link text-4xl font-black p-6 border-b-2 border-white/20 hover:bg-white hover:text-black transition-colors">ANIME</a>
+            <a href="#manga" class="mobile-link text-4xl font-black p-6 border-b-2 border-white/20 hover:bg-white hover:text-black transition-colors">MANGA</a>
+            <a href="#games" class="mobile-link text-4xl font-black p-6 border-b-2 border-white/20 hover:bg-white hover:text-black transition-colors">GAMES</a>
+            <a href="#series" class="mobile-link text-4xl font-black p-6 border-b-2 border-white/20 hover:bg-white hover:text-black transition-colors">SERIES</a>
+            <a href="#movies" class="mobile-link text-4xl font-black p-6 border-b-2 border-white/20 hover:bg-white hover:text-black transition-colors">MOVIES</a>
+            <a href="#character" class="mobile-link text-4xl font-black p-6 border-b-2 border-white/20 hover:bg-white hover:text-black transition-colors">FAV CHARACTER</a>
+            <a href="#about" class="mobile-link text-4xl font-black p-6 border-b-2 border-white/20 hover:bg-white hover:text-black transition-colors">ABOUT</a>
+        </div>
+    </nav>
+
+    <!-- --- HERO SECTION --- -->
+    <section id="home" class="relative min-h-screen pt-20 flex flex-col md:flex-row border-b-4 border-white">
+        <!-- Left: Typography -->
+        <div class="flex-1 flex flex-col justify-center p-8 md:p-16 border-b-4 md:border-b-0 md:border-r-4 border-white relative overflow-hidden group">
+            <div class="absolute inset-0 opacity-20 pointer-events-none manga-pattern"></div>
+            
+            <h1 class="text-7xl lg:text-9xl font-black tracking-tighter uppercase leading-[0.8] mb-6 relative z-10">
+                KARIM'S<br/>WORLD
+                <span class="block text-xl md:text-3xl mt-4 border-t-4 border-white pt-4 w-fit tracking-widest">EST. 2026</span>
+            </h1>
+            <p class="text-lg md:text-xl max-w-md font-bold leading-relaxed relative z-10 bg-black inline-block uppercase">
+                ANIME. MANGA. INDIE GAMES. GYM.<br/>
+                WELCOME TO MY REALM.
+            </p>
+        </div>
+
+        <!-- Right: Graphic / Image -->
+        <div class="flex-1 relative min-h-[50vh] md:min-h-screen p-4 md:p-8 bg-black flex flex-col">
+            <div class="w-full h-full border-4 border-white relative overflow-hidden group">
+                <img 
+                    src="karim.jpg" 
+                    alt="Gaming / Aesthetic Vibe" 
+                    class="w-full h-full object-cover brutal-img brutal-img-hover w-full h-full"
+                />
+                <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition-colors duration-500"></div>
+                <a href="#about" class="absolute bottom-6 left-6 bg-white text-black px-6 py-3 text-3xl font-black uppercase border-4 border-black hover:bg-black hover:text-white hover:border-white transition-colors">
+                    ENTER
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- ANIME SECTION --- -->
+    <section id="anime" class="border-b-4 border-white">
+        <div class="p-6 md:p-12 border-b-4 border-white flex justify-between items-end bg-white text-black">
+            <h2 class="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none">ANIME</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2">
+            <!-- Jujutsu Kaisen -->
+            <div class="group relative border-white border-b-4 md:border-b-0 md:border-r-4 aspect-square md:aspect-auto md:h-[600px] overflow-hidden">
+                <img src="jjk.avif" alt="Jujutsu Kaisen" class="w-full h-full object-cover brutal-img brutal-img-hover" />
+                <div class="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-t from-black via-black/50 to-transparent">
+                    <h3 class="text-4xl font-black uppercase">JUJUTSU KAISEN</h3>
+                    <p class="text-xl font-bold opacity-80 uppercase tracking-widest mt-2">PURE CHAOTIC ENERGY</p>
+                </div>
+            </div>
+            <!-- Bleach -->
+            <div class="group relative border-white aspect-square md:aspect-auto md:h-[600px] overflow-hidden">
+                <img src="blch.jpg" alt="Bleach" class="w-full h-full object-cover brutal-img brutal-img-hover" />
+                <div class="absolute inset-0 flex flex-col justify-end p-8 bg-gradient-to-t from-black via-black/50 to-transparent">
+                    <h3 class="text-4xl font-black uppercase">BLEACH</h3>
+                    <p class="text-xl font-bold opacity-80 uppercase tracking-widest mt-2">SOUL REAPERS & SWORDSMANSHIP</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- MANGA SECTION --- -->
+    <section id="manga" class="border-b-4 border-white relative overflow-hidden bg-black">
+        <div class="absolute inset-0 manga-stripes opacity-10"></div>
+        <div class="p-6 md:p-12 border-b-4 border-white flex justify-between items-end relative z-10">
+            <h2 class="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none">MANGA</h2>
+        </div>
+        
+        <!-- Manga Panel Layout -->
+        <div class="p-6 md:p-12 relative z-10">
+            <div class="border-4 border-white p-2 md:p-4 bg-black relative group">
+                <div class="absolute top-4 left-4 bg-white text-black px-4 py-2 font-black text-xl z-20 uppercase border-2 border-black tracking-widest">
+                    FAVORITE READ
+                </div>
+                <div class="overflow-hidden">
+                    <img src="uruma.jpg" alt="Uruma" class="w-full h-[400px] md:h-[600px] object-cover brutal-img brutal-img-hover" />
+                </div>
+                <div class="mt-4 border-t-4 border-white pt-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <h3 class="text-4xl md:text-6xl font-black uppercase">JUUJIKA NO ROKUNIN</h3>
+                    <p class="text-2xl font-bold uppercase tracking-widest bg-white text-black px-4 py-2">URUMA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- GAMES SECTION --- -->
+    <section id="games" class="border-b-4 border-white">
+        <div class="p-6 md:p-12 border-b-4 border-white bg-white text-black">
+            <h2 class="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none">GAMES</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3">
+            <!-- Minecraft (Featured) -->
+            <div class="group relative border-white overflow-hidden md:col-span-2 border-b-4 md:border-b-0 md:border-r-4">
+                <img src="treehouse-with-leafy-roof.webp" alt="Minecraft" class="w-full h-[400px] md:h-[500px] object-cover brutal-img brutal-img-invert" />
+                <div class="absolute inset-0 p-8 flex flex-col justify-between pointer-events-none">
+                    <span class="bg-white text-black font-black uppercase px-4 py-2 w-fit border-2 border-black tracking-widest">MAIN FAVORITE</span>
+                    <div>
+                        <h3 class="text-4xl md:text-5xl font-black uppercase bg-black text-white px-3 py-1 w-fit mb-2">MINECRAFT</h3>
+                        <p class="text-xl font-bold bg-white text-black px-3 py-1 w-fit uppercase">INFINITE ISOLATION</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Hollow Knight -->
+            <div class="group relative border-white overflow-hidden">
+                <img src="hk.jpg" alt="Hollow Knight" class="w-full h-[400px] md:h-[500px] object-cover brutal-img brutal-img-invert" />
+                <div class="absolute inset-0 p-8 flex flex-col justify-end pointer-events-none">
+                    <div>
+                        <h3 class="text-4xl md:text-5xl font-black uppercase bg-black text-white px-3 py-1 w-fit mb-2">HOLLOW KNIGHT</h3>
+                        <p class="text-xl font-bold bg-white text-black px-3 py-1 w-fit uppercase">THE DARKEST DEPTHS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- SERIES & MOVIES --- -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 border-b-4 border-white">
+        
+        <!-- Series -->
+        <div id="series" class="border-b-4 lg:border-b-0 lg:border-r-4 border-white flex flex-col">
+            <div class="p-6 border-b-4 border-white">
+                <h2 class="text-5xl font-black uppercase tracking-tighter">SERIES</h2>
+            </div>
+            <div class="flex-1 relative group overflow-hidden bg-black p-6 md:p-8">
+                <div class="border-4 border-white h-full relative group-hover:-translate-y-2 group-hover:translate-x-2 transition-transform duration-300">
+                    <img src="dxtr.jpg" alt="Dexter" class="w-full h-[300px] md:h-[400px] object-cover brutal-img" />
+                    <div class="p-6 border-t-4 border-white bg-white text-black">
+                        <h3 class="text-4xl font-black uppercase mb-2">DEXTER</h3>
+                        <p class="font-bold uppercase tracking-widest">DARK. MINIMAL. BLOODY.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Movies -->
+        <div id="movies" class="flex flex-col bg-white text-black">
+            <div class="p-6 border-b-4 border-black">
+                <h2 class="text-5xl font-black uppercase tracking-tighter">MOVIES</h2>
+            </div>
+            <div class="flex-1 relative group overflow-hidden p-6 md:p-8">
+                <div class="border-4 border-black h-full relative group-hover:-translate-y-2 group-hover:-translate-x-2 transition-transform duration-300">
+                    <!-- Default invert for Fight Club to make it distinct -->
+                    <img src="fightclub.avif" alt="Fight Club" class="w-full h-[300px] md:h-[400px] object-cover brutal-img" style="filter: grayscale(100%) contrast(200%) invert(100%);" />
+                    <div class="p-6 border-t-4 border-black bg-black text-white">
+                        <h3 class="text-4xl font-black uppercase mb-2">FIGHT CLUB</h3>
+                        <p class="font-bold uppercase tracking-widest">TYLER DURDEN VIBE.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- --- FAVORITE CHARACTER --- -->
+    <section id="character" class="border-b-4 border-white flex flex-col md:flex-row">
+        <div class="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-center border-b-4 md:border-b-0 md:border-r-4 border-white bg-black">
+            <span class="text-xl font-bold uppercase tracking-widest mb-4 border-4 border-white w-fit px-4 py-2">ULTIMATE CHARACTER</span>
+            <h2 class="text-7xl md:text-9xl font-black uppercase tracking-tighter mb-6 leading-none">URUMA</h2>
+            <div class="w-full h-4 bg-white mb-8"></div>
+            <p class="text-xl md:text-2xl font-bold uppercase leading-relaxed text-zinc-400">
+                THE SILENT INTENSITY.<br/>
+                A PURE EXECUTION OF WILL AGAINST A BROKEN WORLD. HE IS NOT JUST A CHARACTER; HE IS RELENTLESS DETERMINATION.
+            </p>
+        </div>
+        <div class="w-full md:w-1/2 min-h-[500px] relative overflow-hidden group">
+            <img src="ittttttsme.jpg" alt="Uruma Vibe" class="absolute inset-0 w-full h-full object-cover grayscale contrast-[1.5] brightness-75 group-hover:scale-110 transition-transform duration-1000" />
+            <div class="absolute inset-0 bg-white mix-blend-difference opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
+        </div>
+    </section>
+
+    <!-- --- ABOUT ME --- -->
+    <section id="about" class="p-8 md:p-16 bg-white text-black border-b-4 border-black flex flex-col lg:flex-row gap-8 lg:gap-16 items-center">
+        
+        <!-- About Image -->
+        <div class="w-full lg:w-1/3 relative border-8 border-black shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden aspect-[3/4] lg:aspect-auto lg:h-[600px] group">
+            <img src="me-monogram-logo-design-letter-text-name-symbol-monochrome-logotype-alphabet-character-simple-logo_955145-2634.avif" alt="Gym / Creator Vibe" class="w-full h-full object-cover brutal-img brutal-img-invert" />
+            <div class="absolute top-4 left-4 bg-black text-white px-4 py-2 font-black uppercase text-xl border-2 border-transparent group-hover:border-white transition-colors">
+                THE CREATOR
+            </div>
+        </div>
+
+        <!-- About Text -->
+        <div class="w-full lg:w-2/3 border-8 border-black p-8 md:p-12 relative shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] bg-white">
+            <div class="absolute -top-6 -left-2 bg-white px-4 border-4 border-black">
+                <h2 class="text-3xl font-black uppercase">ABOUT ME</h2>
+            </div>
+            
+            <div class="mt-8 space-y-6 font-bold text-lg md:text-2xl uppercase leading-relaxed">
+                <p>
+                    MY NAME IS <span class="bg-black text-white px-3 py-1 mx-1 tracking-widest inline-block">KARIM</span>. I'M 17 YEARS OLD AND CURRENTLY STUDYING FOR THE BACCALAUREATE. I SPEAK BOTH ARABIC AND ENGLISH.
+                </p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-y-4 border-black py-8 my-8">
+                    <div class="flex items-center gap-3 border-4 border-black p-4 hover:bg-black hover:text-white transition-colors">
+                        <i class="ph ph-game-controller text-3xl"></i> INDIE GAMER
+                    </div>
+                    <div class="flex items-center gap-3 border-4 border-black p-4 hover:bg-black hover:text-white transition-colors">
+                        <i class="ph ph-television text-3xl"></i> ANIME & SERIES
+                    </div>
+                    <div class="flex items-center gap-3 border-4 border-black p-4 hover:bg-black hover:text-white transition-colors">
+                        <i class="ph ph-barbell text-3xl"></i> GYM TRAINING
+                    </div>
+                    <div class="flex items-center gap-3 border-4 border-black p-4 hover:bg-black hover:text-white transition-colors">
+                        <i class="ph ph-soccer-ball text-3xl"></i> FOOTBALL PLAYER
+                    </div>
+                </div>
+
+                <p class="text-zinc-600 font-mono text-base md:text-lg border-l-8 border-black pl-6 normal-case uppercase font-bold bg-zinc-100 p-6">
+                    "I enjoy playing games, watching anime, and living in my own world of thoughts and imagination. 
+                    If you enter my world, it might feel a little mysterious at first… but my friend, once you get to know me, 
+                    you’ll find that I can be the best friend you’ve ever had."
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- --- FOOTER --- -->
+    <footer class="py-16 bg-black border-t-4 border-white text-center flex flex-col items-center justify-center">
+        <p class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-4 hover:invert bg-white text-black px-6 py-2 transition-colors cursor-default inline-block">KARIM'S WORLD</p>
+        <p class="text-lg font-bold opacity-70 uppercase tracking-widest mt-6 border-t-2 border-white/50 pt-6 w-64">
+            [ 2026 ] .<br/>
+        </p>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+        // DOM Elements
+        const audio = document.getElementById('bgMusic');
+        const desktopToggle = document.getElementById('audioToggleDesktop');
+        const mobileToggle = document.getElementById('audioToggleMobile');
+        const desktopIcon = document.getElementById('audioIconDesktop');
+        const mobileIcon = document.getElementById('audioIconMobile');
+        
+        const menuBtn = document.getElementById('menuBtn');
+        const menuIcon = document.getElementById('menuIcon');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        let isPlaying = false;
+        let isMenuOpen = false;
+
+        // Audio Logic
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                desktopIcon.className = "ph ph-speaker-slash text-xl";
+                mobileIcon.className = "ph ph-speaker-slash text-xl";
+            } else {
+                audio.play().catch(e => console.log("Audio play failed:", e));
+                desktopIcon.className = "ph ph-speaker-high text-xl";
+                mobileIcon.className = "ph ph-speaker-high text-xl";
+            }
+            isPlaying = !isPlaying;
+        }
+
+        desktopToggle.addEventListener('click', toggleAudio);
+        mobileToggle.addEventListener('click', toggleAudio);
+
+        // Mobile Menu Logic
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('translate-x-full');
+                mobileMenu.classList.add('translate-x-0');
+                menuIcon.className = "ph ph-x text-2xl";
+            } else {
+                mobileMenu.classList.remove('translate-x-0');
+                mobileMenu.classList.add('translate-x-full');
+                menuIcon.className = "ph ph-list text-2xl";
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+
+        // Close mobile menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if(isMenuOpen) toggleMenu();
+            });
+        });
+    </script>
+</body>
+</html>
